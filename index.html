@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中小企業新事業進出補助金 | アクエルド社会保険労務士法人</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --orange: #e8720c;
+      --orange-light: #f5a45a;
+      --orange-bg: #fff5ec;
+      --dark: #1a1a2e;
+      --dark2: #16213e;
+      --gray: #555;
+      --light-gray: #f4f4f4;
+      --white: #ffffff;
+      --border: #e0e0e0;
+      --green: #27ae60;
+      --red: #e74c3c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--dark);
+      line-height: 1.7;
+      background: #fff;
+      font-size: 16px;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--dark);
+      border-bottom: 3px solid var(--orange);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .header-logo img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .header-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-logo-name {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .header-logo-sub {
+      color: var(--orange-light);
+      font-size: 10px;
+      font-weight: 400;
+    }
+
+    .header-nav {
+      display: none;
+      gap: 24px;
+    }
+
+    .header-nav a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .header-nav a:hover {
+      color: var(--orange-light);
+    }
+
+    @media (min-width: 768px) {
+      .site-header {
+        padding: 12px 40px;
+      }
+      .header-logo img {
+        width: 48px;
+        height: 48px;
+      }
+      .header-logo-name {
+        font-size: 16px;
+      }
+      .header-logo-sub {
+        font-size: 11px;
+      }
+      .header-nav {
+        display: flex;
+      }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 60%, #0f3460 100%);
+      color: white;
+      padding: 48px 20px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(232, 114, 12, 0.12);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(232, 114, 12, 0.08);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+    }
+
+    .hero-label {
+      font-size: clamp(13px, 3.5vw, 16px);
+      color: rgba(255,255,255,0.75);
+      font-weight: 500;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 6.5vw, 52px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span {
+      color: var(--orange);
+    }
+
+    .hero-amount {
+      font-size: clamp(44px, 11vw, 80px);
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-amount small {
+      font-size: clamp(18px, 4vw, 30px);
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      font-size: clamp(13px, 3.5vw, 16px);
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 32px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    .hero-tag {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 20px;
+    }
+
+    .hero-tag.highlight {
+      background: rgba(232, 114, 12, 0.25);
+      border-color: var(--orange);
+      color: var(--orange-light);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(232, 114, 12, 0.45);
+    }
+
+    .btn-primary:hover {
+      background: #c9610a;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange-light);
+    }
+
+    @media (min-width: 600px) {
+      .hero-cta {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 72px 40px 80px;
+      }
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      padding: 56px 20px;
+    }
+
+    .section:nth-child(even) {
+      background: var(--light-gray);
+    }
+
+    .section-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      background: var(--orange);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 5vw, 36px);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .section-title span {
+      color: var(--orange);
+    }
+
+    .section-desc {
+      font-size: clamp(14px, 3.5vw, 16px);
+      color: var(--gray);
+      margin-bottom: 36px;
+      max-width: 640px;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 72px 40px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .section {
+        padding: 88px 60px;
+      }
+    }
+
+    /* ===== OVERVIEW CARDS ===== */
+    .overview-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 40px;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 24px;
+      background: white;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .flow-step:hover {
+      border-color: var(--orange);
+    }
+
+    .flow-arrow {
+      text-align: center;
+      padding: 6px 0;
+      color: var(--orange);
+      font-size: 22px;
+    }
+
+    .flow-icon {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 50%;
+      background: var(--orange-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--orange);
+    }
+
+    .flow-content h4 {
+      font-size: clamp(15px, 3.5vw, 18px);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .flow-content p {
+      font-size: clamp(13px, 3vw, 15px);
+      color: var(--gray);
+    }
+
+    .example-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .example-card {
+      background: white;
+      border-left: 4px solid var(--orange);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+    }
+
+    .example-card .tag {
+      display: inline-block;
+      background: var(--orange-bg);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .example-card p {
+      font-size: clamp(13px, 3vw, 15px);
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    @media (min-width: 600px) {
+      .example-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .overview-flow {
+        flex-direction: row;
+        align-items: center;
+      }
+      .flow-step {
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .flow-arrow {
+        padding: 0 4px;
+        margin-top: 0;
+      }
+    }
+
+    /* ===== CHART SECTION ===== */
+    .chart-section-bg {
+      background: linear-gradient(180deg, #fff 0%, var(--orange-bg) 100%);
+    }
+
+    .chart-wrapper {
+      background: white;
+      border-radius: 16px;
+      padding: 24px 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      border: 1.5px solid var(--border);
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+
+    .legend-dot.standard {
+      background: var(--orange);
+    }
+
+    .legend-dot.special {
+      background: #1a73e8;
+    }
+
+    .chart-canvas-container {
+      position: relative;
+      width: 100%;
+      height: 360px;
+    }
+
+    @media (min-width: 600px) {
+      .chart-canvas-container {
+        height: 400px;
+      }
+      .chart-wrapper {
+        padding: 28px 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .chart-canvas-container {
+        height: 460px;
+      }
+      .chart-wrapper {
+        padding: 36px 40px;
+      }
+    }
+
+    .chart-note {
+      margin-top: 20px;
+      background: #f0f7ff;
+      border-left: 4px solid #1a73e8;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #1a4a7a;
+    }
+
+    .chart-note strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    /* 補助率バッジ */
+    .rate-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .rate-card {
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .rate-card.standard {
+      background: var(--orange-bg);
+      border: 2px solid var(--orange-light);
+    }
+
+    .rate-card.special {
+      background: #ebf3ff;
+      border: 2px solid #7fb3f5;
+    }
+
+    .rate-card .rate-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray);
+      margin-bottom: 6px;
+    }
+
+    .rate-card .rate-value {
+      font-size: clamp(28px, 7vw, 40px);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .rate-card.standard .rate-value { color: var(--orange); }
+    .rate-card.special .rate-value { color: #1a73e8; }
+
+    .rate-card .rate-note {
+      font-size: 11px;
+      color: var(--gray);
+      line-height: 1.4;
+    }
+
+    /* 補助下限 */
+    .min-amount-banner {
+      margin-top: 24px;
+      background: var(--dark);
+      color: white;
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .min-amount-banner .icon {
+      font-size: 28px;
+      color: var(--orange);
+    }
+
+    .min-amount-banner .text {
+      flex: 1;
+    }
+
+    .min-amount-banner .text strong {
+      display: block;
+      font-size: clamp(16px, 4vw, 20px);
+      font-weight: 800;
+    }
+
+    .min-amount-banner .text span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ===== REQUIREMENTS ===== */
+    .req-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .req-card {
+      background: white;
+      border-radius: 14px;
+      padding: 22px 24px;
+      border: 2px solid var(--border);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .req-card:hover {
+      border-color: var(--orange);
+      box-shadow: 0 4px 16px rgba(232, 114, 12, 0.12);
+    }
+
+    .req-num {
+      min-width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .req-body h4 {
+      font-size: clamp(15px, 3.5vw, 17px);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .req-body p {
+      font-size: clamp(13px, 3vw, 15px);
+      color: var(--gray);
+    }
+
+    .req-body .req-badge {
+      display: inline-block;
+      background: var(--orange-bg);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .req-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ===== ELIGIBLE EXPENSES ===== */
+    .expense-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .expense-item {
+      background: white;
+      border-radius: 12px;
+      padding: 16px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1.5px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .expense-item:hover {
+      border-color: var(--orange);
+    }
+
+    .expense-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: var(--orange-bg);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--orange);
+    }
+
+    .expense-item span {
+      font-size: clamp(12px, 3vw, 14px);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 600px) {
+      .expense-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .expense-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* ===== SCHEDULE ===== */
+    .schedule-timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .schedule-timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--orange), #1a73e8);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -22px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px var(--orange);
+    }
+
+    .timeline-item.done .timeline-dot {
+      background: #ccc;
+      box-shadow: 0 0 0 2px #ccc;
+    }
+
+    .timeline-item.active .timeline-dot {
+      background: var(--orange);
+      box-shadow: 0 0 0 3px var(--orange-light);
+    }
+
+    .timeline-content {
+      background: white;
+      border-radius: 12px;
+      padding: 16px 20px;
+      border: 2px solid var(--border);
+    }
+
+    .timeline-item.active .timeline-content {
+      border-color: var(--orange);
+      background: var(--orange-bg);
+    }
+
+    .timeline-item.done .timeline-content {
+      opacity: 0.6;
+    }
+
+    .timeline-date {
+      font-size: clamp(11px, 2.5vw, 13px);
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item.done .timeline-date {
+      color: #999;
+    }
+
+    .timeline-title {
+      font-size: clamp(15px, 3.5vw, 18px);
+      font-weight: 700;
+    }
+
+    .timeline-note {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    .deadline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin-top: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .schedule-timeline {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+    }
+
+    /* ===== CAUTIONS ===== */
+    .caution-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .caution-card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--red);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .caution-icon {
+      font-size: 22px;
+      color: var(--red);
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .caution-body h4 {
+      font-size: clamp(14px, 3.5vw, 16px);
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--red);
+    }
+
+    .caution-body p {
+      font-size: clamp(12px, 3vw, 14px);
+      color: var(--gray);
+    }
+
+    @media (min-width: 768px) {
+      .caution-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--dark) 0%, #0f3460 100%);
+      padding: 64px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .cta-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232, 114, 12, 0.2);
+      border: 1px solid var(--orange);
+      color: var(--orange-light);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+    }
+
+    .cta-logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cta-logo-row img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .cta-logo-name {
+      font-size: clamp(16px, 4vw, 22px);
+      font-weight: 800;
+    }
+
+    .cta-title {
+      font-size: clamp(20px, 5vw, 32px);
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .cta-title span {
+      color: var(--orange);
+    }
+
+    .cta-desc {
+      font-size: clamp(14px, 3.5vw, 16px);
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (min-width: 500px) {
+      .cta-buttons {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.65);
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .footer-logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-logo-row img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .footer-logo-row span {
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .footer-disclaimer {
+      font-size: 11px;
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto 16px;
+    }
+
+    .footer-copyright {
+      font-size: 12px;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="#" class="header-logo">
+      <img src="images/logo.png" alt="アクエルド社会保険労務士法人 ロゴ">
+      <div class="header-logo-text">
+        <span class="header-logo-name">アクエルド社会保険労務士法人</span>
+        <span class="header-logo-sub">補助金・助成金サポート</span>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a href="#overview">概要</a>
+      <a href="#subsidy">補助額</a>
+      <a href="#requirements">要件</a>
+      <a href="#schedule">スケジュール</a>
+      <a href="#cta">相談する</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge"><i class="fas fa-clock"></i>スマホで約3分でわかる</div>
+      <p class="hero-label">中小企業庁 2025年新設・事業再構築補助金の後継</p>
+      <h1 class="hero-title">中小企業<span>新事業進出</span><br>補助金とは</h1>
+      <div class="hero-amount">最大<span>9,000</span><small>万円</small></div>
+      <p class="hero-sub">新規事業への設備投資費用の<strong>1/2を国が補助</strong></p>
+      <div class="hero-tags">
+        <span class="hero-tag highlight">補助率 1/2（最大2/3）</span>
+        <span class="hero-tag">設備投資・建物費・広告費など</span>
+        <span class="hero-tag">第4回公募 締切 2026年6月19日</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#subsidy" class="btn-primary"><i class="fas fa-chart-bar"></i>補助額を確認する</a>
+        <a href="#cta" class="btn-secondary"><i class="fas fa-phone"></i>無料相談はこちら</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section" id="overview">
+    <div class="section-inner">
+      <span class="section-label">What is this?</span>
+      <h2 class="section-title">この補助金、<span>3ステップ</span>で理解</h2>
+      <p class="section-desc">「今の事業とは違う分野に挑戦する中小企業」を国が支援する制度です。</p>
+      <div class="overview-flow fade-in">
+        <div class="flow-step">
+          <div class="flow-icon"><i class="fas fa-lightbulb"></i></div>
+          <div class="flow-content">
+            <h4>① 新製品・新サービスで</h4>
+            <p>既存事業とは異なる新しい製品・サービスを新規顧客に提供する挑戦</p>
+          </div>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-chevron-down"></i></div>
+        <div class="flow-step">
+          <div class="flow-icon"><i class="fas fa-yen-sign"></i></div>
+          <div class="flow-content">
+            <h4>② 設備投資費用を補助</h4>
+            <p>機械・建物・広告費など多様な経費の1/2を国が補助金として支給</p>
+          </div>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-chevron-down"></i></div>
+        <div class="flow-step">
+          <div class="flow-icon"><i class="fas fa-trending-up"></i></div>
+          <div class="flow-content">
+            <h4>③ 付加価値向上・賃上げ</h4>
+            <p>事業成長と従業員の処遇改善につなげることが目標</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:clamp(16px,4vw,20px);font-weight:700;margin-bottom:16px;margin-top:40px;">💡 活用イメージ</h3>
+      <div class="example-cards fade-in">
+        <div class="example-card">
+          <span class="tag">製造業</span>
+          <p>機械加工のノウハウを活かして、半導体製造装置部品の製造に新進出</p>
+        </div>
+        <div class="example-card">
+          <span class="tag">医療機器</span>
+          <p>医療機器製造の技術を活かして蒸留所を建設、ウイスキー製造業へ進出</p>
+        </div>
+        <div class="example-card">
+          <span class="tag">卸売業</span>
+          <p>既存の商流を活かして新たなEC事業・自社ブランド商品の開発・販売</p>
+        </div>
+        <div class="example-card">
+          <span class="tag">サービス業</span>
+          <p>既存顧客基盤を活かして新サービス分野（介護・DXコンサルなど）に参入</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSIDY CHART -->
+  <section class="section chart-section-bg" id="subsidy">
+    <div class="section-inner">
+      <span class="section-label">Subsidy Amount</span>
+      <h2 class="section-title">補助額・<span>補助率</span>の詳細</h2>
+      <p class="section-desc">従業員数によって上限が異なります。大幅賃上げで上限がさらにアップします。</p>
+
+      <!-- 補助率カード -->
+      <div class="rate-cards fade-in" style="margin-bottom:32px;">
+        <div class="rate-card standard">
+          <div class="rate-label">通常の補助率</div>
+          <div class="rate-value">1/2</div>
+          <div class="rate-note">経費の半分を補助</div>
+        </div>
+        <div class="rate-card special">
+          <div class="rate-label">地域別最低賃金引上げ特例</div>
+          <div class="rate-value">2/3</div>
+          <div class="rate-note">特例要件を満たした場合</div>
+        </div>
+      </div>
+
+      <!-- Chart.js グラフ -->
+      <div class="chart-wrapper fade-in">
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-dot standard"></div>
+            <span>通常時の補助上限額（万円）</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot special"></div>
+            <span>賃上げ特例適用時の補助上限額（万円）</span>
+          </div>
+        </div>
+        <div class="chart-canvas-container">
+          <canvas id="subsidyChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-note fade-in">
+        <strong>📌 賃上げ特例（大幅賃上げ）の条件</strong>
+        事業計画期間中に ①事業場内最低賃金＋50円 かつ ②給与支給総額＋6% を達成した場合、補助上限額が引き上げられます。
+      </div>
+
+      <div class="min-amount-banner fade-in">
+        <span class="icon"><i class="fas fa-exclamation-triangle"></i></span>
+        <div class="text">
+          <strong>補助金の下限は 750万円</strong>
+          <span>少なくとも750万円以上の補助が受けられます（補助対象経費が1,500万円以上必要）</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section class="section" id="requirements">
+    <div class="section-inner">
+      <span class="section-label">Requirements</span>
+      <h2 class="section-title"><span>4つの基本要件</span>を確認</h2>
+      <p class="section-desc">以下すべてを満たす3〜5年の事業計画に取り組むことが必要です。</p>
+      <div class="req-cards">
+        <div class="req-card fade-in">
+          <div class="req-num">①</div>
+          <div class="req-body">
+            <span class="req-badge">必須</span>
+            <h4>付加価値額の成長</h4>
+            <p>年平均成長率＋4.0%以上の増加を目指す事業計画を策定する</p>
+          </div>
+        </div>
+        <div class="req-card fade-in">
+          <div class="req-num">②</div>
+          <div class="req-body">
+            <span class="req-badge">必須（未達時返還）</span>
+            <h4>給与支給総額の増加</h4>
+            <p>1人あたり給与支給総額の年平均成長率が、地域の最低賃金の伸び率以上 または ＋2.5%以上増加</p>
+          </div>
+        </div>
+        <div class="req-card fade-in">
+          <div class="req-num">③</div>
+          <div class="req-body">
+            <span class="req-badge">必須（未達時返還）</span>
+            <h4>事業場内最低賃金</h4>
+            <p>地域別最低賃金＋30円以上の水準を維持する</p>
+          </div>
+        </div>
+        <div class="req-card fade-in">
+          <div class="req-num">④</div>
+          <div class="req-body">
+            <span class="req-badge">必須</span>
+            <h4>次世代育成支援行動計画</h4>
+            <p>次世代育成支援対策推進法に基づく一般事業主行動計画を公表・届出済みであること</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#fff3f3;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:16px 20px;margin-top:24px;" class="fade-in">
+        <p style="color:var(--red);font-weight:700;font-size:14px;margin-bottom:6px;">⚠️ 要件②・③が未達の場合</p>
+        <p style="font-size:13px;color:#c0392b;">未達成率に応じて補助金の返還を求められます。ただし、付加価値が増加していない かつ 営業利益が赤字 の場合や、天災など事業者の責めに帰さない理由がある場合は返還免除となります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELIGIBLE EXPENSES -->
+  <section class="section" id="expenses">
+    <div class="section-inner">
+      <span class="section-label">Eligible Costs</span>
+      <h2 class="section-title"><span>補助対象</span>となる経費</h2>
+      <p class="section-desc">多様な設備投資・事業費が対象になります（9種類）。</p>
+      <div class="expense-grid">
+        <div class="expense-item fade-in">
+          <div class="expense-icon"><i class="fas fa-cogs"></i></div>
+          <span>機械装置・システム構築費</span>
+        </div>
+        <div class="expense-item fade-in">
+          <div class="expense-icon"><i class="fas fa-building"></i></div>
+          <span>建物費</span>
+        </div>
+        <div class="expense-item fade-in">
+          <div class="expense-icon"><i class="fas fa-truck"></i></div>
+          <span>運搬費</span>
+        </div>
+        <div class="expense-item fade-in">
+          <div class="expense-icon"><i class="fas fa-flask"></i></div>
+          <span>技術導入費</span>
+        </div>
+        <div class="expense-item fade-in">
+          <div class="expense-icon"><i class="fas fa-file-contract"></i></div>
+          <span>知的財産権等関連経費</span>
+        </div>
+        <div class="expense-item fade-in">
+          <div class="expense-icon"><i class="fas fa-user-tie"></i></div>
+          <span>外注費</span>
+        </div>
+        <div class="expense-item fade-in">
+          <div class="expense-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <span>専門家経費</span>
+        </div>
+        <div class="expense-item fade-in">
+          <div class="expense-icon"><i class="fas fa-cloud"></i></div>
+          <span>クラウドサービス利用費</span>
+        </div>
+        <div class="expense-item fade-in">
+          <div class="expense-icon"><i class="fas fa-bullhorn"></i></div>
+          <span>広告宣伝・販売促進費</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="section" id="schedule">
+    <div class="section-inner">
+      <span class="section-label">Schedule</span>
+      <h2 class="section-title">第4回公募<span>スケジュール</span></h2>
+      <p class="section-desc">申請受付は2026年5月19日スタート。締切は6月19日です。</p>
+      <div class="schedule-timeline">
+        <div class="timeline-item done">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2026年3月27日（金）</div>
+            <div class="timeline-title">第4回 公募要領公開</div>
+            <div class="timeline-note">公式サイトで内容確認・準備を開始</div>
+          </div>
+        </div>
+        <div class="timeline-item active">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2026年5月19日（火）</div>
+            <div class="timeline-title">✅ 申請受付 スタート</div>
+            <div class="timeline-note">電子申請システムで申請可能に</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2026年6月19日（木） 18:00</div>
+            <div class="timeline-title">🔴 応募締切</div>
+            <div class="timeline-note">18:00厳守。遅延は一切受付不可</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2026年9月末頃（予定）</div>
+            <div class="timeline-title">採択結果発表</div>
+            <div class="timeline-note">補助金交付候補者を公表</div>
+          </div>
+        </div>
+      </div>
+      <div class="deadline-badge fade-in">
+        <i class="fas fa-hourglass-half"></i>
+        申請締切：2026年6月19日（木）18:00 まで
+      </div>
+    </div>
+  </section>
+
+  <!-- CAUTIONS -->
+  <section class="section" id="cautions">
+    <div class="section-inner">
+      <span class="section-label">Cautions</span>
+      <h2 class="section-title">申請前に必ず確認！<span>5つの落とし穴</span></h2>
+      <p class="section-desc">社長が見落としやすいポイントをまとめました。</p>
+      <div class="caution-cards">
+        <div class="caution-card fade-in">
+          <div class="caution-icon"><i class="fas fa-ban"></i></div>
+          <div class="caution-body">
+            <h4>事前着手・事前契約は禁止</h4>
+            <p>交付決定前の発注・契約・購入はすべて対象外。必ず採択後に動き始めること。</p>
+          </div>
+        </div>
+        <div class="caution-card fade-in">
+          <div class="caution-icon"><i class="fas fa-id-card"></i></div>
+          <div class="caution-body">
+            <h4>GビズIDプライムが必須</h4>
+            <p>申請にはGビズIDプライムアカウントが必要。取得に1週間以上かかる場合あり。今すぐ準備を。</p>
+          </div>
+        </div>
+        <div class="caution-card fade-in">
+          <div class="caution-icon"><i class="fas fa-users"></i></div>
+          <div class="caution-body">
+            <h4>申請時点で従業員0名はNG</h4>
+            <p>申請時に従業員が1名以上必要。個人事業主でも要件を確認すること。</p>
+          </div>
+        </div>
+        <div class="caution-card fade-in">
+          <div class="caution-icon"><i class="fas fa-university"></i></div>
+          <div class="caution-body">
+            <h4>支払いは銀行振込のみ</h4>
+            <p>現金払い・代引き・手形・小切手・ファクタリングは対象外。すべて銀行振込で。</p>
+          </div>
+        </div>
+        <div class="caution-card fade-in">
+          <div class="caution-icon"><i class="fas fa-redo"></i></div>
+          <div class="caution-body">
+            <h4>要件未達の場合は返還義務</h4>
+            <p>要件②（給与）・③（最低賃金）が未達の場合、未達成率に応じて補助金返還が求められます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="cta-inner">
+      <div class="cta-badge"><i class="fas fa-star"></i>補助金申請サポート</div>
+      <div class="cta-logo-row">
+        <img src="images/logo.png" alt="アクエルド社会保険労務士法人">
+        <span class="cta-logo-name">アクエルド社会保険労務士法人</span>
+      </div>
+      <h2 class="cta-title">補助金申請、<span>プロに任せませんか？</span></h2>
+      <p class="cta-desc">
+        新事業進出補助金の申請は、事業計画の策定・書類準備・賃上げ要件の確認など、<br>
+        専門的な知識が必要です。アクエルドでは、補助金申請から採択後のフォローまでサポートします。
+      </p>
+      <div class="cta-buttons">
+        <a href="https://shinjigyou-shinshutsu.smrj.go.jp/" target="_blank" rel="noopener" class="btn-primary">
+          <i class="fas fa-external-link-alt"></i>公式サイトを確認する
+        </a>
+        <a href="https://shinjigyou-shinshutsu.smrj.go.jp/initialstep" target="_blank" rel="noopener" class="btn-secondary">
+          <i class="fas fa-file-alt"></i>はじめての方はこちら
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-logo-row">
+      <img src="images/logo.png" alt="アクエルド社会保険労務士法人 ロゴ">
+      <span>アクエルド社会保険労務士法人</span>
+    </div>
+    <p class="footer-disclaimer">
+      本ページは、中小企業庁・中小企業基盤整備機構の公開情報をもとに作成した情報提供用ページです。<br>
+      最新の公募要領・申請要件は必ず公式サイト（shinjigyou-shinshutsu.smrj.go.jp）でご確認ください。<br>
+      補助金の採択・交付を保証するものではありません。
+    </p>
+    <p class="footer-copyright">© 2026 アクエルド社会保険労務士法人. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ===== CHART.JS GRAPH =====
+    (function() {
+      const ctx = document.getElementById('subsidyChart');
+      if (!ctx) return;
+
+      const labels = [
+        '従業員20人以下',
+        '従業員21〜50人',
+        '従業員51〜100人',
+        '従業員101人以上'
+      ];
+      const standardData = [2500, 4000, 5500, 7000];
+      const specialData  = [3000, 5000, 7000, 9000];
+
+      Chart.defaults.font.family = "'Noto Sans JP', sans-serif";
+
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: '通常時の補助上限額（万円）',
+              data: standardData,
+              backgroundColor: 'rgba(232, 114, 12, 0.85)',
+              borderColor: '#e8720c',
+              borderWidth: 1.5,
+              borderRadius: 6,
+              borderSkipped: false,
+            },
+            {
+              label: '賃上げ特例適用時（万円）',
+              data: specialData,
+              backgroundColor: 'rgba(26, 115, 232, 0.82)',
+              borderColor: '#1a73e8',
+              borderWidth: 1.5,
+              borderRadius: 6,
+              borderSkipped: false,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false,
+          },
+          plugins: {
+            legend: {
+              display: false, // カスタム凡例を使用
+            },
+            tooltip: {
+              backgroundColor: 'rgba(26, 26, 46, 0.95)',
+              titleFont: { size: 13, weight: 'bold' },
+              bodyFont: { size: 13 },
+              padding: 14,
+              cornerRadius: 8,
+              callbacks: {
+                label: function(context) {
+                  const val = context.parsed.y;
+                  const label = context.dataset.label;
+                  return ` ${label}: ${val.toLocaleString()}万円`;
+                }
+              }
+            },
+            datalabels: { display: false }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { size: 12, weight: '600' },
+                color: '#333',
+                maxRotation: 0,
+                callback: function(value, index) {
+                  // スマホ幅では改行で短縮表示
+                  const label = labels[index];
+                  if (window.innerWidth < 500) {
+                    return label.replace('従業員', '').split('〜');
+                  }
+                  return label;
+                }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              max: 10000,
+              grid: {
+                color: 'rgba(0,0,0,0.07)',
+                drawBorder: false,
+              },
+              ticks: {
+                font: { size: 12 },
+                color: '#666',
+                stepSize: 2000,
+                callback: function(value) {
+                  if (value === 0) return '0';
+                  return (value / 10000).toFixed(0) === '0' ? value.toLocaleString() + '万' : (value / 10000) + '億';
+                }
+              }
+            }
+          },
+          animation: {
+            duration: 900,
+            easing: 'easeOutQuart',
+          }
+        },
+        plugins: [{
+          id: 'customDataLabels',
+          afterDatasetsDraw(chart) {
+            const { ctx, data, scales } = chart;
+            const isMobile = window.innerWidth < 500;
+            const fontSize = isMobile ? 10 : 13;
+
+            data.datasets.forEach((dataset, datasetIndex) => {
+              const meta = chart.getDatasetMeta(datasetIndex);
+              meta.data.forEach((bar, index) => {
+                const value = dataset.data[index];
+                const x = bar.x;
+                const y = bar.y;
+
+                ctx.save();
+                ctx.fillStyle = dataset.borderColor;
+                ctx.font = `bold ${fontSize}px 'Noto Sans JP', sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText(value.toLocaleString() + '万', x, y - 4);
+                ctx.restore();
+              });
+            });
+          }
+        }]
+      });
+    })();
+
+    // ===== SCROLL ANIMATION =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
